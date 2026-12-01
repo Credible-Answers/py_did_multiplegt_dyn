@@ -2,7 +2,7 @@
 
 All notable user-facing changes to `py_did_multiplegt_dyn` are documented here.
 
-## Unreleased
+## 0.1.8 - 2026-12-01
 
 ### Fixed
 
@@ -16,7 +16,8 @@ All notable user-facing changes to `py_did_multiplegt_dyn` are documented here.
 - `weight`: the weight variable is now cast to `Float64`. With an integer
   weight column (e.g. `Int32` population), the weighted counts could
   overflow; the weighted count of the average total effect (`N.w` of the
-  `ATE` row) became negative.
+  `ATE` row) became negative. 
+  This is a technical issue on how we store objects and their related lengths/ 
 - `weight`: the weighted count of the average total effect (`N.w` of the
   `ATE` row) is no longer truncated to an integer.
 
