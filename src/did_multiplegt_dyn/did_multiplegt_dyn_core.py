@@ -387,7 +387,7 @@ def compute_dof_cohort_ns_s(
         agg_df = (
             df.filter(mask_expr)
               .group_by(group_vars)
-              .agg(pl.count().alias(out_col))
+              .agg(pl.len().alias(out_col))
         )
 
         # Join group-level DOF counts back to df
@@ -1283,7 +1283,7 @@ def did_multiplegt_dyn_core_pl(
                     tmp_idx = "__idx_group_tmp"
                     df = df.with_columns(
                         pl.col(m_g_col).sum().over("group_XX").alias(m_sum_col),
-                        pl.arange(0, pl.count()).over("group_XX").alias(tmp_idx),
+                        pl.arange(0, pl.len()).over("group_XX").alias(tmp_idx),
                     )
                     df = df.with_columns(
                         pl.when(pl.col(tmp_idx) == 0)
