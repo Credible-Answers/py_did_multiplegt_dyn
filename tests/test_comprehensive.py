@@ -208,6 +208,29 @@ class TestOutputFormat:
         assert "vcov" in result.result["coef"]
 
 
+class TestClusterAtGroupLevel:
+    """Clustering on a copy of the group variable should change nothing."""
+
+    @pytest.mark.parametrize(
+        "extra", [{"controls": ["hours"]}, {"less_conservative_se": True}]
+    )
+    def test_cluster_on_group_copy_matches_no_cluster(
+        self, wagepan_polars, baseline_args, extra
+    ):
+        df = wagepan_polars.with_columns(pl.col("nr").alias("nr_copy"))
+        args = {**baseline_args, **extra}
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            no_cluster = DidMultiplegtDyn(df=df, **args).fit()
+            clustered = DidMultiplegtDyn(df=df, cluster="nr_copy", **args).fit()
+        for key in ("Effects", "Placebos"):
+            np.testing.assert_allclose(
+                clustered.result["did_multiplegt_dyn"][key]["SE"].to_numpy(),
+                no_cluster.result["did_multiplegt_dyn"][key]["SE"].to_numpy(),
+                rtol=1e-10,
+            )
+
+
 class TestSwitcherOptions:
     """Test switcher-related options."""
 
