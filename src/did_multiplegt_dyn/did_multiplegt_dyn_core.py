@@ -102,7 +102,7 @@ def apply_less_conservative_se(
 
             df = df.with_columns(
                 pl.when(pl.col(cluster_dof_col).is_not_null())
-                .then(pl.col(cluster_dof_col).n_unique().over(group_cols(path_col)))
+                .then(pl.col(cluster_dof_col).drop_nulls().n_unique().over(group_cols(path_col)))
                 .otherwise(None)
                 .alias(col)
             )
@@ -1338,6 +1338,7 @@ def did_multiplegt_dyn_core_pl(
                             pl.when(pl.col("cluster_temp_XX").is_not_null())
                             .then(
                                 pl.col("cluster_temp_XX")
+                                .drop_nulls()
                                 .n_unique()
                                 .over("time_XX")
                             )
